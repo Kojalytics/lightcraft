@@ -773,7 +773,7 @@ impl LightcraftApp {
                 let t = ctx.input(|i| i.time);
                 self.ui.toast = Some((
                     crate::i18n::tr_format!(
-                        "{n} change{} saved in memory but not written to disk: {e} — LightKoja will retry",
+                        "{n} change{} saved in memory but not written to disk: {e} — Koja RAW will retry",
                         if n == 1 { "" } else { "s" },
                         n = n,
                         e = e
@@ -1183,7 +1183,7 @@ impl LightcraftApp {
                 self.toast_for(
                     ctx,
                     crate::i18n::tr_format!(
-                        "The XMP sidecars of {n} photos couldn't be written (is their folder offline?). LightKoja keeps trying.",
+                        "The XMP sidecars of {n} photos couldn't be written (is their folder offline?). Koja RAW keeps trying.",
                         n = waiting
                     ),
                     8.0,
@@ -1413,8 +1413,8 @@ impl LightcraftApp {
     /// "LightKoja — <library name>" (just "LightKoja" for a library that isn't saved).
     pub fn window_title(&self) -> String {
         match panels::settings::open_library_name(self) {
-            Some(name) => format!("LightKoja — {name}"),
-            None => "LightKoja".to_string(),
+            Some(name) => format!("Koja RAW — {name}"),
+            None => "Koja RAW".to_string(),
         }
     }
 

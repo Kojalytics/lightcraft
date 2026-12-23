@@ -30,7 +30,7 @@ use serde::{Deserialize, Serialize};
 use crate::{EngineError, LibrarySource, Result, Selection, Session};
 
 /// Library directory name inside the user's Pictures folder.
-pub const DEFAULT_NAME: &str = "LightKoja Library";
+pub const DEFAULT_NAME: &str = "Koja RAW Library";
 
 /// The library folder `path` names. A library is a folder; naming one of its own files
 /// (`catalog.snap`, `catalog.log`, `catalog.lock`) means the folder that holds it. Any other
@@ -65,7 +65,10 @@ pub fn default_dir() -> Option<PathBuf> {
         return Some(PathBuf::from(p));
     }
     let home = if cfg!(windows) { std::env::var_os("USERPROFILE") } else { std::env::var_os("HOME") }?;
-    Some(PathBuf::from(home).join("Pictures").join(DEFAULT_NAME))
+    let pictures = PathBuf::from(home).join("Pictures");
+    // A library made while the app was named LightKoja keeps its folder.
+    let earlier = pictures.join("LightKoja Library");
+    Some(if earlier.is_dir() { earlier } else { pictures.join(DEFAULT_NAME) })
 }
 
 pub struct Library {
@@ -287,7 +290,7 @@ fn same_dir(a: &Path, b: &Path) -> bool {
 fn program_name() -> String {
     let exe = std::env::current_exe().ok().and_then(|p| p.file_stem().map(|s| s.to_string_lossy().to_string()));
     match exe.as_deref() {
-        Some("lightcraft") | None => "LightKoja".into(),
+        Some("lightcraft") | None => "Koja RAW".into(),
         Some(other) => other.to_string(),
     }
 }
@@ -312,7 +315,7 @@ impl SettingsLoad {
                 log::error!("library: {name}: {e}");
                 self.blocked.push(name);
                 self.warnings.push(format!(
-                    "{name} couldn't be read ({e}). LightKoja uses the defaults for now and won't overwrite the file; reopen the library to try again."
+                    "{name} couldn't be read ({e}). Koja RAW uses the defaults for now and won't overwrite the file; reopen the library to try again."
                 ));
                 return None;
             }
@@ -329,7 +332,7 @@ impl SettingsLoad {
             Err(w) => {
                 self.blocked.push(name);
                 self.warnings.push(format!(
-                    "{name} is damaged ({err}) and couldn't be set aside ({w}). LightKoja uses the defaults and won't overwrite the file."
+                    "{name} is damaged ({err}) and couldn't be set aside ({w}). Koja RAW uses the defaults and won't overwrite the file."
                 ));
             }
         }
@@ -841,7 +844,7 @@ impl Session {
 fn unlocked_warning(lock: Option<&LibraryLock>) -> Option<String> {
     lock.filter(|l| !l.held()).map(|_| {
         "This library could not be locked (its catalog.lock file can't be locked where it is stored, e.g. on some network \
-         shares), so it is open without protection against a second program: use it in one LightCraft app or command at \
+         shares), so it is open without protection against a second program: use it in one Koja RAW app or command at \
          a time, or changes made in one of them can be lost."
             .to_string()
     })

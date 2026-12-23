@@ -58,7 +58,7 @@ if (-not $haveCert -and -not $haveAzure -and -not $haveESigner) {
 }
 
 $script:SignTool = Find-SignTool
-$common = @('sign', '/v', '/fd', 'SHA256', '/td', 'SHA256', '/d', 'LightKoja', '/du', 'https://www.kojalytics.com/software')
+$common = @('sign', '/v', '/fd', 'SHA256', '/td', 'SHA256', '/d', 'Koja RAW', '/du', 'https://www.kojalytics.com/software')
 $tmp = Join-Path ([IO.Path]::GetTempPath()) "lightcraft-sign-$PID"
 New-Item -ItemType Directory -Force -Path $tmp | Out-Null
 

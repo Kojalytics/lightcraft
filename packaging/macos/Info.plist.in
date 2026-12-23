@@ -7,9 +7,9 @@
   <key>CFBundleDevelopmentRegion</key>
   <string>en</string>
   <key>CFBundleDisplayName</key>
-  <string>LightKoja</string>
+  <string>Koja RAW</string>
   <key>CFBundleName</key>
-  <string>LightKoja</string>
+  <string>Koja RAW</string>
   <key>CFBundleExecutable</key>
   <string>LightKoja</string>
   <key>CFBundleIdentifier</key>
@@ -42,12 +42,12 @@
   <true/>
   <key>NSRequiresAquaSystemAppearance</key>
   <false/>
-  <!-- Shown by macOS when LightKoja first asks to control Photos (Export > Add to Apple Photos;
+  <!-- Shown by macOS when Koja RAW first asks to control Photos (Export > Add to Apple Photos;
        needs the apple-events entitlement in entitlements.plist). -->
   <key>NSAppleEventsUsageDescription</key>
-  <string>LightKoja asks Photos to import the photos you export when you choose Add to Apple Photos in the Export dialog.</string>
+  <string>Koja RAW asks Photos to import the photos you export when you choose Add to Apple Photos in the Export dialog.</string>
   <key>NSHumanReadableCopyright</key>
-  <string>Copyright © the LightKoja authors. MIT OR Apache-2.0.</string>
+  <string>Copyright © the Koja RAW authors. MIT OR Apache-2.0.</string>
 
   <!-- Lightcraft's own format. -->
   <key>UTExportedTypeDeclarations</key>
@@ -56,14 +56,14 @@
       <key>UTTypeIdentifier</key>
       <string>com.kojalytics.lightcraft.document</string>
       <key>UTTypeDescription</key>
-      <string>LightKoja Document</string>
+      <string>Koja RAW Document</string>
       <key>UTTypeConformsTo</key>
       <array>
         <string>public.data</string>
         <string>public.image</string>
       </array>
       <key>UTTypeIconFile</key>
-      <string>LightKoja</string>
+      <string>Koja RAW</string>
       <key>UTTypeTagSpecification</key>
       <dict>
         <key>public.filename-extension</key>

@@ -1,30 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  LightKoja MSI (WiX Toolset v5: `dotnet tool install -g wix`, plus the UI and Util extensions:
+  Koja RAW MSI (WiX Toolset v5: `dotnet tool install -g wix`, plus the UI and Util extensions:
   `wix extension add -g WixToolset.UI.wixext/5.0.2 WixToolset.Util.wixext/5.0.2`). Built by package.ps1:
 
     wix build lightcraft.wxs -arch x64 -ext WixToolset.UI.wixext/5.0.2 -ext WixToolset.Util.wixext/5.0.2
       -d Version=1.2.3 -d BinDir=... -d IconPath=... -d UiDialogBmp=... -d UiBannerBmp=... -o out.msi
 
   Per-machine install into Program Files (or the folder chosen in the installer, or
-  `INSTALLFOLDER=...` on the msiexec command line; upgrades keep it), a Start Menu shortcut, `.pcraft` owned by LightKoja,
-  and LightKoja offered under "Open with" for PSD/PSB and the image formats it reads (without
+  `INSTALLFOLDER=...` on the msiexec command line; upgrades keep it), a Start Menu shortcut, `.pcraft` owned by Koja RAW,
+  and Koja RAW offered under "Open with" for PSD/PSB and the image formats it reads (without
   taking over the user's default app for them).
 -->
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
   <Package
-      Name="LightKoja"
+      Name="Koja RAW"
       Manufacturer="Kojalytics"
       Version="$(var.Version)"
       UpgradeCode="766B0DBA-7637-5A11-AD6D-D3A68A1430CA"
       Scope="perMachine"
       Compressed="yes"
       Language="1033">
-    <SummaryInformation Description="LightKoja photo library and raw developer" Manufacturer="Kojalytics" />
+    <SummaryInformation Description="Koja RAW photo library and raw developer" Manufacturer="Kojalytics" />
     <!-- Same-version upgrades let successive pre-releases of one X.Y.Z replace each other
          (MSI versions are numeric, so 1.2.3-rc.1 and 1.2.3-rc.2 are both 1.2.3). -->
     <MajorUpgrade AllowSameVersionUpgrades="yes"
-        DowngradeErrorMessage="A newer version of LightKoja is already installed." />
+        DowngradeErrorMessage="A newer version of Koja RAW is already installed." />
     <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
 
     <Icon Id="LightcraftIcon.ico" SourceFile="$(var.IconPath)" />
@@ -66,7 +66,7 @@
         Condition="LEGACYINSTALLFOLDER AND LEGACYINSTALLEXE AND NOT PREVIOUSINSTALLFOLDER AND NOT INSTALLFOLDER" />
     <StandardDirectory Id="ProgramMenuFolder" />
 
-    <Feature Id="Main" Title="LightKoja" Level="1">
+    <Feature Id="Main" Title="Koja RAW" Level="1">
       <ComponentGroupRef Id="LightcraftFiles" />
     </Feature>
 
@@ -75,7 +75,7 @@
 
   <!--
     Interactive install UI: Welcome -> Destination Folder -> Ready to install -> progress ->
-    "Completed" (Finish), with a "Launch LightKoja" checkbox (checked by default). Destination
+    "Completed" (Finish), with a "Launch Koja RAW" checkbox (checked by default). Destination
     Folder (issue #399) shows Program Files\LightKoja, or the installed version's folder on an
     upgrade; Change... browses, and a folder that can't be used (InvalidDirDlg) is refused before
     anything is installed. Failure and cancellation end on WiX's standard FatalError / UserExit
@@ -84,7 +84,7 @@
     remove — then ends on the shared completion page, so a successful uninstall is confirmed
     with a visible final dialog (issue #892; the page itself is issue #790's fix).
 
-    This is WixUI_InstallDir without its licence-acceptance page: LightKoja is MIT OR Apache-2.0,
+    This is WixUI_InstallDir without its licence-acceptance page: Koja RAW is MIT OR Apache-2.0,
     which ask nothing of people who just install and run it, so a click-through EULA would only
     add a step. Silent (/qn) and basic-UI (/passive, /qb) installs never show these dialogs, so
     they are unaffected, and nothing is launched.
@@ -97,11 +97,11 @@
     <WixVariable Id="WixUIBannerBmp" Value="$(var.UiBannerBmp)" />
 
     <Property Id="WIXUI_EXITDIALOGOPTIONALTEXT"
-        Value="LightKoja has been installed. You can start it at any time from the Start menu." />
-    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Launch LightKoja" />
+        Value="Koja RAW has been installed. You can start it at any time from the Start menu." />
+    <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Launch Koja RAW" />
     <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
 
-    <!-- "Launch LightKoja" on Finish. WixUnelevatedShellExec (Util extension) asks the desktop
+    <!-- "Launch Koja RAW" on Finish. WixUnelevatedShellExec (Util extension) asks the desktop
          shell (Explorer) to start the program, so it runs as the signed-in user at normal
          integrity even when the installer UI itself is elevated (e.g. msiexec started from an
          admin prompt); it never runs from the elevated/SYSTEM server side. It is a UI-only control
@@ -194,8 +194,8 @@
     <ComponentGroup Id="LightcraftFiles" Directory="INSTALLFOLDER">
       <Component Id="LightcraftApp" Guid="10361708-402D-5179-9FA9-856CF4FD8565">
         <File Id="LightcraftExe" Source="$(var.BinDir)\lightcraft.exe" KeyPath="yes">
-          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="LightKoja"
-              Description="LightKoja photo library and raw developer" WorkingDirectory="INSTALLFOLDER" Advertise="yes"
+          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="Koja RAW"
+              Description="Koja RAW photo library and raw developer" WorkingDirectory="INSTALLFOLDER" Advertise="yes"
               Icon="LightcraftIcon.ico" IconIndex="0" />
         </File>
 
