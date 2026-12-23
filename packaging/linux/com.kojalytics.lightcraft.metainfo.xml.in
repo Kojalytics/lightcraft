@@ -5,14 +5,14 @@
   <id>com.kojalytics.lightcraft</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT OR Apache-2.0</project_license>
-  <name>LightKoja</name>
+  <name>Koja RAW</name>
   <summary>Organise photos and develop raw files, non-destructively</summary>
   <developer id="com.kojalytics">
     <name>Learning Machines LLC</name>
   </developer>
   <description>
     <p>
-      LightKoja is a photo library and raw developer. Organise photos and develop raw files, non-destructively
+      Koja RAW is a photo library and raw developer. Organise photos and develop raw files, non-destructively
     </p>
   </description>
   <launchable type="desktop-id">com.kojalytics.lightcraft.desktop</launchable>

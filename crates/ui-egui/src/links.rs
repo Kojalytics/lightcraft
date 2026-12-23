@@ -9,7 +9,7 @@ pub const APP_PAGE: &str = "https://www.kojalytics.com/koja-apps";
 
 /// (UI command id, menu label, URL) for each link, in Help-menu order.
 pub const LINKS: &[(&str, &str, &str)] = &[
-    ("app.website", "LightKoja Website", APP_PAGE),
+    ("app.website", "Koja RAW Website", APP_PAGE),
     ("app.artcraft", "Kojalytics Website", WEBSITE),
     ("app.feedback", "Send Feedback…", FEEDBACK),
 ];

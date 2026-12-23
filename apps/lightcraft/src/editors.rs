@@ -112,7 +112,7 @@ fn launcher(app: &str) -> Result<Launcher, String> {
         return Ok(if cfg!(target_os = "macos") { Launcher::MacApp(app.to_string()) } else { Launcher::Program(PathBuf::from(app)) });
     }
     find_photocraft().ok_or_else(|| {
-        "PhotoKoja isn't installed. Get it from kojalytics.com/koja-apps, or give where it is in Settings ▸ External Editing.".to_string()
+        "Koja Photo isn't installed. Get it from kojalytics.com/koja-apps, or give where it is in Settings ▸ External Editing.".to_string()
     })
 }
 
@@ -122,7 +122,7 @@ fn find_photocraft() -> Option<Launcher> {
         // LaunchServices finds the app wherever it is; these are only the usual places
         let home = env("HOME").map(|h| Path::new(&h).join("Applications/PhotoKoja.app"));
         let found = [Some(PathBuf::from("/Applications/PhotoKoja.app")), home].into_iter().flatten().find(|p| p.is_dir());
-        return Some(Launcher::MacApp(found.map_or_else(|| PHOTOCRAFT.to_string(), |p| p.to_string_lossy().to_string())));
+        return Some(Launcher::MacApp(found.map_or_else(|| "PhotoKoja".to_string(), |p| p.to_string_lossy().to_string())));
     }
     if cfg!(target_os = "windows") {
         let install_dir = reg_query(r"HKLM\Software\PhotoKoja", Some("InstallDir"));
@@ -264,7 +264,7 @@ mod tests {
     #[test]
     fn reg_query_output_is_read() {
         let out = "\r\nHKEY_LOCAL_MACHINE\\Software\\PhotoKoja\r\n    InstallDir    REG_SZ    C:\\Program Files\\PhotoKoja\\\r\n\r\n";
-        assert_eq!(reg_value(out).as_deref(), Some(r"C:\Program Files\PhotoCraft\"));
+        assert_eq!(reg_value(out).as_deref(), Some(r"C:\Program Files\PhotoKoja\"));
         let default = "\r\nHKEY_LOCAL_MACHINE\\...\\photocraft.exe\r\n    (Default)    REG_SZ    C:\\Program Files\\PhotoKoja\\photocraft.exe\r\n";
         assert_eq!(reg_value(default).as_deref(), Some(r"C:\Program Files\PhotoKoja\photocraft.exe"));
         assert_eq!(reg_value("ERROR: The system was unable to find the specified registry key or value."), None);

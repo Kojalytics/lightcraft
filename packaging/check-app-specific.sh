@@ -20,5 +20,5 @@ for name in ("com.kojalytics.lightcraft.yml", "com.kojalytics.lightcraft.bundle.
     manifests.append(manifest)
 for key in ("runtime", "runtime-version", "sdk", "finish-args"):
     assert manifests[0][key] == manifests[1][key], f"Flatpak manifests disagree on {key}"
-print("LightKoja package identity ok")
+print("Koja RAW package identity ok")
 PYEOF

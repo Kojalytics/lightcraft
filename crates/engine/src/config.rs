@@ -22,7 +22,7 @@ use std::sync::OnceLock;
 use crate::Session;
 
 /// Files beside the executable that switch on portable mode (either one; contents are ignored).
-pub const PORTABLE_MARKERS: [&str; 2] = ["portable.txt", "LightKoja.portable"];
+pub const PORTABLE_MARKERS: [&str; 2] = ["portable.txt", "Koja RAW.portable"];
 /// The data folder created beside the executable in portable mode.
 pub const PORTABLE_DATA_DIR: &str = "LightCraftData";
 
