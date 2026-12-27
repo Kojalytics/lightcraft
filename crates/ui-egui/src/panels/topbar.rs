@@ -71,7 +71,7 @@ pub fn show(app: &mut LightcraftApp, ui: &mut egui::Ui) {
             let mut sr = Rect::from_center_size(pos2(full.center().x, full.center().y), vec2(sw, 28.0));
             // a phone: the centred field would lie over the buttons on both sides
             if full.width() < 800.0 {
-                sr = Rect::from_min_max(pos2(full.left() + 190.0, sr.top()), pos2((full.right() - 296.0).max(full.left() + 260.0), sr.bottom()));
+                sr = Rect::from_min_max(pos2(full.left() + 190.0, sr.top()), pos2((full.right() - 272.0).max(full.left() + 260.0), sr.bottom()));
             }
             let search_left = sr.left();
             if app.integrated_titlebar {
