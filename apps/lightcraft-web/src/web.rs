@@ -328,6 +328,9 @@ async fn boot(opts: Options) -> Boot {
         }
         for name in LIBRARY_FILES {
             match b.read(&library_key(&lib_dir, name)).await {
+                // The page was closed during the first save of this file: it was made, but never filled. An
+                // empty catalog can't be opened, so the library starts anew instead of failing for good.
+                Ok(Some(data)) if data.is_empty() => log::info!("{name} is empty: left out"),
                 Ok(Some(data)) => files.preload(name, data),
                 Ok(None) => {}
                 Err(e) => log::error!("reading {name}: {e}"),
@@ -707,10 +710,13 @@ pub fn start(chinese_font: Vec<u8>) {
     wasm_bindgen_futures::spawn_local(async move {
         // one tab per library: two would each keep their own copy and overwrite each other's saves
         if opts.store != "memory" && safety::acquire_tab_lock().await == Some(false) {
-            safety::show_blocking(
+            safety::show_blocking(if browser_language().starts_with("de") {
+                "Koja RAW ist in diesem Browser schon in einem anderen Tab oder Fenster offen.\n\n\
+                 Wechsle dorthin oder schließe es und lade diese Seite neu."
+            } else {
                 "Koja RAW is already open in another tab or window of this browser.\n\n\
-                 Switch to that tab, or close it and reload this page. (Two tabs would overwrite each other's changes.)",
-            );
+                 Switch to that tab, or close it and reload this page. (Two tabs would overwrite each other's changes.)"
+            });
             return;
         }
         let Some(canvas) = window()

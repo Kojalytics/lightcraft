@@ -71,8 +71,8 @@ pub fn show_blocking(text: &str) {
     }
 }
 
-/// `panic = "abort"` on wasm: a panic ends the module. Say so on the page instead of leaving a
-/// frozen canvas, and say that the stored library is intact.
+/// `panic = "abort"` on wasm: a panic ends the module. The page itself says so (`kjFailed` in its
+/// index.html, in its own language); here only the log says where it happened.
 pub fn install_panic_hook() {
     std::panic::set_hook(Box::new(|info| {
         let msg = match (info.payload().downcast_ref::<&str>(), info.payload().downcast_ref::<String>()) {
@@ -82,10 +82,6 @@ pub fn install_panic_hook() {
         };
         let at = info.location().map(|l| format!(" at {}:{}", l.file(), l.line())).unwrap_or_default();
         log::error!("Koja RAW panicked{at}: {msg}");
-        show_blocking(&format!(
-            "Koja RAW stopped after an internal error:\n{msg}\n\nThe library saved in this browser is kept. Reload the page to continue.\n\
-             If it happens again right away, a photo may be the cause: reload with ?workers=0 or report the error."
-        ));
     }));
 }
 
