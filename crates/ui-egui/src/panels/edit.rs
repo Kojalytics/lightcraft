@@ -124,14 +124,21 @@ pub fn show(app: &mut LightcraftApp, ui: &mut egui::Ui, id: PhotoId) {
             {
                 let _ = app.run("develop.hdr", json!({"enabled": !d.hdr.enabled}));
             }
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                if text_button(ui, "reset", crate::i18n::tr("Reset"), false)
-                    .on_hover_text(reset_tip(&app.ui.settings.keymap, ui.ctx().os() == egui::os::OperatingSystem::Mac))
-                    .clicked()
-                {
-                    reset_clicked = true;
-                }
-            });
+            // at the right end of this row, or of the title above when a longer word ("Zurücksetzen") has no room here
+            let width = ui.painter().layout_no_wrap(crate::i18n::tr("Reset").to_string(), t.semibold(11.5), t.text).size().x + 18.0;
+            let place = if width <= ui.available_width() {
+                ui.available_rect_before_wrap()
+            } else {
+                Rect::from_min_max(pos2(hr.left() + 24.0, hr.bottom() - 22.0), pos2(hr.right() - 22.0, hr.bottom() + 2.0))
+            };
+            let right = egui::Layout::right_to_left(egui::Align::Center);
+            let mut at = ui.new_child(egui::UiBuilder::new().max_rect(place).layout(right));
+            if text_button(&mut at, "reset", crate::i18n::tr("Reset"), false)
+                .on_hover_text(reset_tip(&app.ui.settings.keymap, ui.ctx().os() == egui::os::OperatingSystem::Mac))
+                .clicked()
+            {
+                reset_clicked = true;
+            }
         });
     });
     if let Some(why) = &preview_only {
