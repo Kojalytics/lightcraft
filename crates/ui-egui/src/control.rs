@@ -472,6 +472,10 @@ pub const NO_EXPORT_FOLDER: &str = "Choose an export folder first.";
 /// Default export folder: `~/Pictures/LightCraft Exports` (`%USERPROFILE%\Pictures\LightCraft Exports`
 /// on Windows, where `HOME` usually isn't set). Empty when no home folder is known.
 pub fn default_export_dir() -> String {
+    // In the browser every export is a download: the folder is only shown, and may not be empty.
+    if cfg!(target_arch = "wasm32") {
+        return "Downloads".into();
+    }
     let home = if cfg!(windows) { std::env::var_os("USERPROFILE").or_else(|| std::env::var_os("HOME")) } else { std::env::var_os("HOME") };
     home.filter(|h| !h.is_empty())
         .map(|h| std::path::PathBuf::from(h).join("Pictures").join("LightKoja Exports").to_string_lossy().into_owned())
