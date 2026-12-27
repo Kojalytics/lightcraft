@@ -337,11 +337,9 @@ async fn boot(opts: Options) -> Boot {
             index = ThumbIndex::from_json(&j);
         }
         crate::backend::request_persistence(|granted| {
+            // The notice below already asks to keep the originals on the computer.
             if !granted {
-                notice(
-                    "This browser may delete Koja RAW's library when it runs short of space (persistent storage wasn't granted). \
-                     Keep your original photos elsewhere and use File ▸ Back Up Library… now and then.",
-                );
+                log::info!("the browser may delete the library when it runs short of space");
             }
         });
         // thumbnails stored without an index entry (index saved late, or lost): delete them
