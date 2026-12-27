@@ -44,6 +44,11 @@ fn perf_now() -> f64 {
     window().and_then(|w| w.performance()).map(|p| p.now()).unwrap_or(0.0)
 }
 
+/// The browser's (or the page's) language, "de-DE".
+fn browser_language() -> String {
+    window().and_then(|w| w.navigator().language()).unwrap_or_default().to_ascii_lowercase()
+}
+
 fn set_status(text: &str) {
     if let Some(el) = window().and_then(|w| w.document()).and_then(|d| d.get_element_by_id("lightcraft_status")) {
         el.set_text_content(Some(text));
@@ -425,10 +430,11 @@ impl WebApp {
             }
         }
         if backend.is_some() {
-            notice(
-                "Koja RAW in the browser is experimental. Your library is kept in this browser's storage: keep your original photos \
-                 elsewhere and back up with File ▸ Back Up Library….",
-            );
+            notice(if browser_language().starts_with("de") {
+                "Im Browser liegt deine Bibliothek im Speicher dieses Browsers. Behalte deine Originalfotos auch auf deinem Computer."
+            } else {
+                "In the browser, your library is kept in this browser's storage. Keep your original photos on your computer too."
+            });
         }
         // previews are large (≤ 2560 px, f32): keep few in a 32-bit address space
         session.media.preview_capacity = 3;
@@ -438,6 +444,9 @@ impl WebApp {
         let ui_written = files.get("ui.json").unwrap_or_default();
         if let Ok(ui) = serde_json::from_slice::<UiState>(&ui_written) {
             app.ui = ui;
+        } else if let Some(language) = lightcraft_ui_egui::i18n::Locale::parse_tag(&browser_language()) {
+            // A first visit starts in the browser's language.
+            app.ui.language = language;
         }
         app.ui = app.ui.sanitized();
         app.library_problem = problem;
