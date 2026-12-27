@@ -68,8 +68,12 @@ pub fn show(app: &mut LightcraftApp, ui: &mut egui::Ui) {
                 let menus_right = full.left() + 140.0 + crate::menubar::bar_width(ui) + 24.0;
                 sw = sw.min(2.0 * (full.center().x - menus_right)).max(190.0);
             }
-            let search_left = full.center().x - sw / 2.0;
-            let sr = Rect::from_center_size(pos2(full.center().x, full.center().y), vec2(sw, 28.0));
+            let mut sr = Rect::from_center_size(pos2(full.center().x, full.center().y), vec2(sw, 28.0));
+            // a phone: the centred field would lie over the buttons on both sides
+            if full.width() < 800.0 {
+                sr = Rect::from_min_max(pos2(full.left() + 190.0, sr.top()), pos2((full.right() - 296.0).max(full.left() + 260.0), sr.bottom()));
+            }
+            let search_left = sr.left();
             if app.integrated_titlebar {
                 window_handle(app, ui, full, left as f32, 12.0, sr);
             }
