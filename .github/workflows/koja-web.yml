@@ -4,6 +4,7 @@ name: Koja web build
 on:
   push:
     branches: [koja-web]
+  workflow_dispatch:
 
 permissions:
   contents: read
