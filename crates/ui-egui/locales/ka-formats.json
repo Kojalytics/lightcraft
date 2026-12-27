@@ -195,7 +195,7 @@
   "{n} added to Apple Photos": "დაემატა Apple Photos-ს: {n}",
   "{n} added to Apple Photos album “{album}”": "დაემატა Apple Photos-ის ალბომს „{album}“: {n}",
   "{n} change{} couldn't be written to disk: {e}\nIf you quit now, {} lost.": "დისკზე ვერ ჩაიწერა ცვლილება: {n}{0:.0}: {e}\nთუ ახლა გახვალთ, ისინი დაიკარგება.{1:.0}",
-  "{n} change{} saved in memory but not written to disk: {e}\nLightCraft retries automatically; quitting now would lose {}.": "ცვლილება შენახულია მეხსიერებაში, მაგრამ დისკზე არ ჩაწერილა: {n}{:.0}: {e}\nLightCraft ავტომატურად ცდილობს ხელახლა; ახლა გასვლით ისინი დაიკარგება.{:.0}",
+  "{n} change{} saved in memory but not written to disk: {e}\nKoja RAW retries automatically; quitting now would lose {}.": "ცვლილება შენახულია მეხსიერებაში, მაგრამ დისკზე არ ჩაწერილა: {n}{:.0}: {e}\nKoja RAW ავტომატურად ცდილობს ხელახლა; ახლა გასვლით ისინი დაიკარგება.{:.0}",
   "{n} change{} saved in memory but not written to disk: {e} — Koja RAW will retry": "ცვლილება შენახულია მეხსიერებაში, მაგრამ დისკზე არ ჩაწერილა: {n}{:.0}: {e} — Koja RAW ხელახლა სცდის",
   "{n} found · {sel} selected": "ნაპოვნია: {n} · მონიშნულია: {sel}",
   "{n} originals opened in the other editor": "სხვა რედაქტორში გახსნილი ორიგინალები: {n}",

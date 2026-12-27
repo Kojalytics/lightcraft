@@ -153,7 +153,7 @@
   "{name} opened for editing; it is stacked with the original": "{name} aperta per la modifica; è in pila con l'originale",
   "{name} — double-click to reset it": "{name}: doppio clic per reimpostarlo",
   "{n} change{} couldn't be written to disk: {e}\nIf you quit now, {} lost.": "Modifiche non scritte sul disco: {n}{0:.0}: {e}\nSe esci ora, andranno perse.{1:.0}",
-  "{n} change{} saved in memory but not written to disk: {e}\nLightCraft retries automatically; quitting now would lose {}.": "Modifiche salvate in memoria ma non scritte sul disco: {n}{0:.0}: {e}\nLightCraft riprova da solo; se esci ora, andranno perse.{1:.0}",
+  "{n} change{} saved in memory but not written to disk: {e}\nKoja RAW retries automatically; quitting now would lose {}.": "Modifiche salvate in memoria ma non scritte sul disco: {n}{0:.0}: {e}\nKoja RAW riprova da solo; se esci ora, andranno perse.{1:.0}",
   "{n} change{} saved in memory but not written to disk: {e} — Koja RAW will retry": "Modifiche salvate solo in memoria: {n}{:.0}: {e}; Koja RAW riproverà",
   "{n} found · {sel} selected": "Trovate: {n} · selezionate: {sel}",
   "{n} photos": "{n} foto",
